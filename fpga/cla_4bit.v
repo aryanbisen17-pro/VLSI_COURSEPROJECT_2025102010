@@ -82,7 +82,6 @@ module domino_carry_network (
     );
 endmodule
 
-// Stage 4: Static CMOS Sum XOR (sum_xor_cell)
 module sum_xor_cell (
     input  wire P,
     input  wire C,
@@ -91,7 +90,6 @@ module sum_xor_cell (
     assign S = P ^ C;
 endmodule
 
-// 4-Bit Combinational CLA Core
 module cla_4bit_core (
     input  wire [3:0] a,
     input  wire [3:0] b,
