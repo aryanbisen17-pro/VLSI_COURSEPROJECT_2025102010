@@ -1,6 +1,5 @@
 `timescale 1ns / 1ps
 
-// Stage 1 & 5: Positive-edge-triggered Master-Slave TG DFF (dff_cell)
 module dff_cell (
     input  wire D,
     input  wire CLK,
@@ -12,7 +11,6 @@ module dff_cell (
     end
 endmodule
 
-// Stage 2a: Bitwise Propagate / Generate (pg_cell)
 module pg_cell (
     input  wire A,
     input  wire B,
@@ -23,7 +21,6 @@ module pg_cell (
     assign G = A & B;
 endmodule
 
-// Stage 2b: 2-Bit Group Propagate / Generate (GRP_PG2)
 module grp_pg2 (
     input  wire P_hi,
     input  wire G_hi,
@@ -36,7 +33,6 @@ module grp_pg2 (
     assign G_grp = G_hi | (P_hi & G_lo);
 endmodule
 
-// Stage 2c: Fast 2-Input AND for P20 / P30 (AND2_FAST)
 module and2_fast (
     input  wire A,
     input  wire B,
@@ -45,7 +41,6 @@ module and2_fast (
     assign Y = A & B;
 endmodule
 
-// Stage 3: Domino Carry Lookahead Cell for C4 (domino_carry_c4 RTL equivalent)
 module domino_carry_c4 (
     input  wire G32,
     input  wire P32,
@@ -57,7 +52,6 @@ module domino_carry_c4 (
     assign C4 = G32 | (P32 & G10) | (P30 & C0);
 endmodule
 
-// Stage 3: Full 4-Bit Domino Carry Lookahead Network
 module domino_carry_network (
     input  wire [3:0] p,
     input  wire [3:0] g,
@@ -88,7 +82,6 @@ module domino_carry_network (
     );
 endmodule
 
-// Stage 4: Static CMOS Sum XOR (sum_xor_cell)
 module sum_xor_cell (
     input  wire P,
     input  wire C,
@@ -97,7 +90,6 @@ module sum_xor_cell (
     assign S = P ^ C;
 endmodule
 
-// 4-Bit Combinational CLA Core
 module cla_4bit_core (
     input  wire [3:0] a,
     input  wire [3:0] b,
@@ -131,9 +123,6 @@ module cla_4bit_core (
     sum_xor_cell u_sum3 (.P(p[3]), .C(c3), .S(s[3]));
 endmodule
 
-// Part-II: 5-Transistor Carry-Gating Cell (carry_gate_simd)
-// SIMD_MODE = 0 -> 8-bit linked mode (C_out = C_in)
-// SIMD_MODE = 1 -> Dual 4-bit isolated mode (C_out = 0)
 module carry_gate_simd (
     input  wire C_in,
     input  wire SIMD_MODE,
@@ -142,7 +131,6 @@ module carry_gate_simd (
     assign C_out = C_in & ~SIMD_MODE;
 endmodule
 
-// 8-Bit Combinational SIMD-Reconfigurable CLA Core
 module simd_cla_8bit_core (
     input  wire [7:0] a,
     input  wire [7:0] b,
@@ -179,7 +167,6 @@ module simd_cla_8bit_core (
     assign cout_lo = c4;
 endmodule
 
-// Top-Level Registered 8-Bit SIMD CLA (Exact Port Match for 8-Bit Boolean Board XDC)
 module simd_cla_8bit(
     input  wire       clk,
     input  wire [7:0] a,
