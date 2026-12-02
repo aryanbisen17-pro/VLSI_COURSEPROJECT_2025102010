@@ -111,7 +111,15 @@ Xsimd1_act
 
   set curplottitle = "AryanBisen-2025102010-Part2-Q3-Mode0vsMode1-Postlayout"
   hardcopy Part2_Q3_Mode0vsMode1_Postlayout.eps v(clk_eval_m1) v(cin1_m0)+2 v(s7_m0)+4 v(cin1_m1)+6 v(s7_m1)+8 v(s7_a)+10
+* Zoomed Mode-0 delay penalty edge (C4 -> Cin1 -> S7_base vs. S7_simd0)
+  set curplottitle = "AryanBisen-2025102010-Part2-Q4a-DelayPenalty-Zoom-Postlayout"
+  hardcopy part2_q4a_delaypenalty_zoom.eps v(clk_eval_m0) v(c4_m0)+2 v(cin1_m0)+4 v(s7_b)+6 v(s7_m0)+6 xlimit 3.20n 4.35n
 
+  * Millivolt-scale Mode-1 isolation zoom (cin1_m1 <= 4.27 mV, s7_m1 <= 2.75 mV)
+  let cin1_m1_mv = v(cin1_m1) * 1e3
+  let s7_m1_mv   = v(s7_m1)   * 1e3
+  set curplottitle = "AryanBisen-2025102010-Part2-Q3-Mode1-Isolation-Zoom-Postlayout"
+  hardcopy part2_q3_isolation_zoom.eps cin1_m1_mv s7_m1_mv xlimit 3.0n 4.5n ylimit -1 8
   set sv_c2e_m0      = "$&t_clk2eval_m0"
   set sv_7f_b_raw    = "$&tpd_base_7f_s7"
   set sv_7f_m0_raw   = "$&tpd_m0_7f_s7"
@@ -161,6 +169,8 @@ Xsimd1_act
 
   set curplottitle = "AryanBisen-2025102010-Part2-Q4a-DelayPenalty-Postlayout"
   hardcopy Part2_Q4a_DelayPenalty_Postlayout.eps v(clk_eval_m0) v(c4_m0)+2 v(cin1_m0)+4 v(c8_b)+6 v(c8_m0)+8 v(s7_m0)+10
+  set curplottitle = "AryanBisen-2025102010-Part2-Q4a-CaseFF-Zoom-Postlayout"
+  hardcopy part2_q4a_caseff_zoom.eps v(clk_eval_m0) v(c4_m0)+2 v(cin1_m0)+4 v(c8_b)+6 v(c8_m0)+6 v(s7_b)+8 v(s7_m0)+8 xlimit 3.20n 4.30n
 
   let b_7f_v       = $sv_7f_b_raw
   let m0_7f_v      = $sv_7f_m0_raw
@@ -207,7 +217,7 @@ Xsimd1_act
   alterparam A7_VAL = 0
   alterparam T_CLK  = $sv_tclk_pwr
   reset
-
+ 
   let t_start = 2 * $sv_tclk_pwr
   let t_end   = 12 * $sv_tclk_pwr
   let t_sim   = 13 * $sv_tclk_pwr
@@ -256,7 +266,17 @@ Xsimd1_act
   let p1_mw = p_simd1_t * 1e3
   set curplottitle = "AryanBisen-2025102010-Part2-Q4b-Power10Cycles-Postlayout"
   hardcopy Part2_Q4b_Power10Cycles_Postlayout.eps pb_mw p0_mw+20 p1_mw+40
-
+  let dt_raw = time - $sv_tstart
+  let p_mask = (dt_raw > 0)
+  let dt_run = dt_raw * p_mask + 1e-12 * (1 - p_mask)
+  let prun_base = (integ(p_base_t  * p_mask) / dt_run) * 1e3
+  let prun_m0   = (integ(p_simd0_t * p_mask) / dt_run) * 1e3
+  let prun_m1   = (integ(p_simd1_t * p_mask) / dt_run) * 1e3
+  let prun_act  = (integ(p_act_t   * p_mask) / dt_run) * 1e3
+  let t_x0 = $sv_tstart + 50p
+  set sv_tx0 = "$&t_x0"
+  set curplottitle = "AryanBisen-2025102010-Part2-Q4b-RunningAvgPower-Postlayout"
+  hardcopy part2_q4b_running_avg_power.eps prun_base prun_m0 prun_m1 prun_act xlimit $sv_tx0 $sv_tend ylimit 0 4.0
   echo "Part-II 8-Bit SIMD vs Baseline Domino CLA (Post-Layout, A=0xFF/0x00 and A=0x7F/0x00 C0:0->1):"
   echo "case_7f baseline s7_lh=$sv_7f_b_ps ps c4=$sv_7f_bc4_ps ps c8_chk=$sv_bc8_chk_v V"
   echo "case_7f simd_m0  s7_lh=$sv_7f_m0_ps ps c4=$sv_7f_m0c4_ps ps gate=$sv_gate7_ps ps c8_chk=$sv_m0c8_chk_v V delay_penalty_7f=$sv_dtpd_7f_ps ps ($sv_dpen_7f_pct pct)"

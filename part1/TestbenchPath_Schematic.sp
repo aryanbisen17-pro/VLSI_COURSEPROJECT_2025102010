@@ -113,7 +113,13 @@ Xdff_c4 c4 clk c4_reg c4_reg_b vdd 0 dff_cell
   set sv_s3_ps     = "$&tpd_s3_ps"
   set sv_c3_ps     = "$&tpd_c3_ps"
   set sv_07_s3reg  = "$&v_07_s3reg"
-
+set hcopypscolor = 1
+  set color0 = white
+  set color1 = black
+  set curplottitle = "AryanBisen-2025102010-Part1-Q9-Case07-RisingS3-Schematic"
+  hardcopy Part1_Q9_Case07_RisingS3_Schematic.eps v(clk) v(clk_eval)+2 v(c0)+4 v(c3)+6 v(s3)+8 v(s3_reg)+10
+  set curplottitle = "AryanBisen-2025102010-Part1-Q9-CriticalPath-Zoom-Schematic"
+  hardcopy Part1_Q9_CriticalPath_Zoom_Schematic.eps v(clk_eval) v(c3)+2 v(s3)+4 xlimit 3.10n 4.10n
   * Case B: A=0xF, B=0x0, C0: 0->1 (Q9 critical carry out c4_lh & s3_hl)
   alterparam DA0 = 1.8
   alterparam DA1 = 1.8
@@ -206,7 +212,14 @@ Xdff_c4 c4 clk c4_reg c4_reg_b vdd 0 dff_cell
 
   set curplottitle = "AryanBisen-2025102010-Part1-Q11-Power-At-fmax-Schematic"
   hardcopy Part1_Q11_Power_Schematic.eps pwr_mw
-
+let dt_raw = time - $sv_tstart
+  let p_mask = (dt_raw > 0)
+  let dt_run = dt_raw * p_mask + 1e-12 * (1 - p_mask)
+  let pavg_run_mw = integ(pwr_mw * p_mask) / dt_run
+  let t_x0 = $sv_tstart + 50p
+  set sv_tx0 = "$&t_x0"
+  set curplottitle = "AryanBisen-2025102010-Part1-Q11-RunningAvgPower-Schematic"
+  hardcopy Part1_Q11_RunningAvgPower_Schematic.eps pavg_run_mw xlimit $sv_tx0 $sv_tend ylimit 0 3.5
   * Q6 Functional 4-vector sweep & plot (v1..v4)
   alterparam T_CLK     = 2.0n
   alterparam FUNC_MODE = 1.8

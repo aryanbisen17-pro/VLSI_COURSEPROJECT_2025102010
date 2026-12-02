@@ -84,7 +84,13 @@ Xcla4 a0_in a1_in a2_in a3_in b0_in b1_in b2_in b3_in c0_in clk clk_eval c0 c3 c
   set sv_s3_ps     = "$&tpd_s3_ps"
   set sv_c3_ps     = "$&tpd_c3_ps"
   set sv_07_s3reg  = "$&v_07_s3reg"
-
+set hcopypscolor = 1
+  set color0 = white
+  set color1 = black
+  set curplottitle = "AryanBisen-2025102010-Part1-Q9-Case07-RisingS3-Postlayout"
+  hardcopy Part1_Q9_Case07_RisingS3_Postlayout.eps v(clk) v(clk_eval)+2 v(c0)+4 v(c3)+6 v(s3)+8 v(s3_reg)+10
+  set curplottitle = "AryanBisen-2025102010-Part1-Q9-CriticalPath-Zoom-Postlayout"
+  hardcopy Part1_Q9_CriticalPath_Zoom_Postlayout.eps v(clk_eval) v(c3)+2 v(s3)+4 xlimit 3.10n 4.10n
   * Case B: A=0xF, B=0x0, C0: 0->1 (Q9 critical carry out c4_lh & s3_hl)
   alterparam DA0 = 1.8
   alterparam DA1 = 1.8
@@ -129,7 +135,9 @@ Xcla4 a0_in a1_in a2_in a3_in b0_in b1_in b2_in b3_in c0_in clk clk_eval c0 c3 c
   set color1 = black
   set curplottitle = "AryanBisen-2025102010-Part1-Q9-CriticalPath-Postlayout"
   hardcopy Part1_Q9_CriticalPath_Postlayout.eps v(clk) v(clk_eval)+2 v(c0)+4 v(c3)+6 v(s3)+8 v(c4)+10
-
+  * Zoomed Case-FF full carry-out edge (clk_eval -> C3 -> C4 rising, S3 falling)
+  set curplottitle = "AryanBisen-2025102010-Part1-Q9-CaseFF-Zoom-Postlayout"
+  hardcopy Part1_Q9_CaseFF_Zoom_Postlayout.eps v(clk_eval) v(c3)+2 v(c4)+4 v(s3)+6 xlimit 3.10n 4.10n
   set sv_tpd_raw   = "$&tpd_max"
   set sv_tcq_ps    = "$&t_cq_ps"
   set sv_tclk_op   = "$&t_min_50pct"
@@ -177,7 +185,14 @@ Xcla4 a0_in a1_in a2_in a3_in b0_in b1_in b2_in b3_in c0_in clk clk_eval c0 c3 c
 
   set curplottitle = "AryanBisen-2025102010-Part1-Q11-Power-At-fmax-Postlayout"
   hardcopy Part1_Q11_Power_Postlayout.eps pwr_mw
-
+  let dt_raw = time - $sv_tstart
+  let p_mask = (dt_raw > 0)
+  let dt_run = dt_raw * p_mask + 1e-12 * (1 - p_mask)
+  let pavg_run_mw = integ(pwr_mw * p_mask) / dt_run
+  let t_x0 = $sv_tstart + 50p
+  set sv_tx0 = "$&t_x0"
+  set curplottitle = "AryanBisen-2025102010-Part1-Q11-RunningAvgPower-Postlayout"
+  hardcopy Part1_Q11_RunningAvgPower_Postlayout.eps pavg_run_mw xlimit $sv_tx0 $sv_tend ylimit 0 3.5
   * Q8 Functional 4-vector sweep & plot (v1..v4)
   alterparam T_CLK     = 2.0n
   alterparam FUNC_MODE = 1.8
@@ -185,6 +200,7 @@ Xcla4 a0_in a1_in a2_in a3_in b0_in b1_in b2_in b3_in c0_in clk clk_eval c0 c3 c
   tran 5p 10n
   set curplottitle = "AryanBisen-2025102010-Part1-Q8-Functional-Postlayout"
   hardcopy Part1_Q8_Functional_Postlayout.eps v(clk) v(s0_reg)+2 v(s1_reg)+4 v(s2_reg)+6 v(s3_reg)+8 v(c4_reg)+10
+  
 
   meas tran v1_s0 FIND v(s0_reg) AT=3.5n
   meas tran v1_s1 FIND v(s1_reg) AT=3.5n

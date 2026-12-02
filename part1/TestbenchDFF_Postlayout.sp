@@ -81,6 +81,11 @@ Xload_c4dom c4_dom c4_dom_load vdd_load 0 inv_load_20_10
   hardcopy Part1_Q3_StaticBlocks_Postlayout.eps v(a_blk) v(b_blk)+2 v(p_blk)+4 v(g_blk)+6 v(g_grp_blk)+8 v(s_blk)+10
   set curplottitle = "AryanBisen-2025102010-Part1-Q3-DominoCarry-Postlayout"
   hardcopy Part1_Q3_DominoCarry_Postlayout.eps v(clk_dff) v(clk_eval_blk)+2 v(dyn4_dom)+4 v(c4_dom)+6
+  let c4_glitch_mv = v(c4_dom) * 1e3
+  set curplottitle = "AryanBisen-2025102010-Part1-Q3-DominoDroop-Zoom-Postlayout"
+  hardcopy Part1_Q3_DominoDroop_Zoom_Postlayout.eps v(dyn4_dom) xlimit 0.8n 4.8n ylimit 1.72 1.82
+  set curplottitle = "AryanBisen-2025102010-Part1-Q3-DominoGlitch-Zoom-Postlayout"
+  hardcopy Part1_Q3_DominoGlitch_Zoom_Postlayout.eps c4_glitch_mv xlimit 0.8n 4.8n ylimit -0.5 3.0
 
   set saved_dom_ps = "$&tpd_dom_ps"
   set saved_droop  = "$&v_droop_mv"
