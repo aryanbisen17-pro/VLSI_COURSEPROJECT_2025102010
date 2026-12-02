@@ -1,0 +1,24 @@
+#-----------------------------------------------------------
+# Vivado v2026.2 (64-bit)
+# SW Build 6713330 on Sat Nov 07 07:29:37 UTC 2026
+# IP Build 6713107 on Fri Nov 06 12:30:50 MST 2026
+# SharedData Build 6713030 on Mon Nov 09 13:08:47 MST 2026
+# Start of session at: Wed Dec  2 17:06:19 2026
+# Process ID         : 772076
+# Current directory  : /home/aryanb/designs/COURSE_PROJECT/fpga
+# Command line       : vivado -mode batch -source build_bitstreams.tcl
+# Log file           : /home/aryanb/designs/COURSE_PROJECT/fpga/vivado.log
+# Journal file       : /home/aryanb/designs/COURSE_PROJECT/fpga/vivado.jou
+# Running On         : XVII
+# Platform           : cachyos
+# Operating System   : CachyOS
+# Processor Detail   : 13th Gen Intel(R) Core(TM) i7-13650HX
+# CPU Frequency      : 1213.391 MHz
+# CPU Physical cores : 14
+# CPU Logical cores  : 20
+# Host memory        : 16449 MB
+# Swap memory        : 16449 MB
+# Total Virtual      : 32898 MB
+# Available Virtual  : 18151 MB
+#-----------------------------------------------------------
+source build_bitstreams.tcl
